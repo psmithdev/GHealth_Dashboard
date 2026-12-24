@@ -215,8 +215,9 @@
 
     <div class="section-head trends-head">
       <h2>Trends</h2>
-      <div class="filter-row" role="group" aria-label="Date range">
-        <div class="segmented" id="range-picker">
+      <div class="filter-row">
+        <button id="btn-export" class="ghost-btn" title="Download every trend, for all loaded days, as one CSV">Export all</button>
+        <div class="segmented" id="range-picker" role="group" aria-label="Date range">
           <button data-days="7">7 days</button>
           <button data-days="30" class="active">30 days</button>
           <button data-days="90">90 days</button>
