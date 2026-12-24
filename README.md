@@ -51,7 +51,8 @@ exact URL in your OAuth client's origins/redirect URIs.
   drill-down; click a night for its hypnogram.
 - **Workouts:** activity list with duration/distance/calories/HR; detail
   page adds an HR curve, GPS route map, pace splits and elevation profile.
-- Every chart has a **Table** toggle and **CSV** export. Light/dark theme
+- Every chart has a **Table** toggle and **CSV** export. **Export all** saves
+  every trend as one CSV: a row per day, for all loaded days. Light/dark theme
   follows your system.
 
 ## Troubleshooting

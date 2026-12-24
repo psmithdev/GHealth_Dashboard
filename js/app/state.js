@@ -44,6 +44,8 @@ export function updateStatus() {
   } else el.removeAttribute('title');
   el.textContent = text;
   el.classList.toggle('status-warn', failed.length > 0 && state.pendingCount === 0);
+  // a mid-load export would miss metrics
+  $('#btn-export').disabled = state.pendingCount > 0 || Object.values(D).some(isPending);
 }
 
 // Which dashboard sections each metric feeds, so a finished fetch only

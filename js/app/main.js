@@ -8,6 +8,7 @@ import { route, showDetailPage, METRIC_DETAILS } from './render/detail.js';
 import { showWorkoutPage, wireWorkoutFilters } from './render/workouts.js';
 import { renderAll, renderTrends } from './render/today-trends.js';
 import { demoData } from './demo.js';
+import { exportTrends } from './export.js';
 
 // ---------- dashboard bootstrap ----------
 async function showDashboard() {
@@ -98,6 +99,7 @@ $('#btn-back').addEventListener('click', () => {
 });
 $('#btn-refresh').addEventListener('click', () => showDashboard());
 wireWorkoutFilters();
+$('#btn-export').addEventListener('click', exportTrends);
 // ---------- custom date range (header) ----------
 function syncRangeButton() {
   const r = customRange();

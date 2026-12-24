@@ -157,6 +157,7 @@ body {
   padding: 7px 16px; border-radius: 999px; box-shadow: var(--card-shadow);
 }
 .ghost-btn:hover { color: var(--ink); }
+.ghost-btn:disabled { color: var(--muted); opacity: 0.6; cursor: default; }
 .theme-btn { display: inline-flex; align-items: center; gap: 6px; }
 .theme-icon { display: inline-flex; }
 .theme-icon svg { display: block; }
@@ -285,7 +286,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 12px 20px 32px; }
 .section-sub { font-size: 12px; color: var(--muted); }
 .trends-head { justify-content: space-between; }
 
-.filter-row { display: flex; align-items: center; gap: 12px; }
+.filter-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .segmented {
   display: inline-flex; background: var(--surface); border-radius: 999px;
   padding: 3px; box-shadow: var(--card-shadow);
