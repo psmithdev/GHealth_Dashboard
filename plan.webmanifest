@@ -1,0 +1,10 @@
+{
+  "name": "Morning game plan",
+  "short_name": "Game plan",
+  "id": "./plan.html",
+  "start_url": "./plan.html",
+  "display": "standalone",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "icons": [{ "src": "./plan-icon.png", "sizes": "512x512", "type": "image/png" }]
+}

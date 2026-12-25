@@ -62,6 +62,11 @@ exact URL in your OAuth client's origins/redirect URIs.
   supplements and energy from a phone. Works without a Google sign-in;
   entries stay in that browser, or sync through the
   site's own `/api` where the host has one. Try it with `checkin.html?demo=1`.
+- **Morning game plan** (`plan.html`): push, go easy or recover, from last
+  night's sleep, HRV and resting heart rate against your own past 60 days, with
+  a workout and a bedtime. Add it to a phone's Home Screen to get it as a
+  notification each morning. Needs automatic sync (see `worker/`). Try it with
+  `plan.html?demo=push`, `easy` or `recover`.
 - **Doctor packet** (`packet.html`): labs, 90-day averages, supplements and your
   questions on one page to print or save as a PDF. Needs the site's `/api`
   (see `worker/`). Try it with `packet.html?demo=1`.
@@ -95,6 +100,7 @@ exact URL in your OAuth client's origins/redirect URIs.
 index.html     app shell: setup → sign-in → dashboard → detail pages
 checkin.html   daily check-in page (js/checkin/)
 packet.html    doctor visit packet (js/packet/)
+plan.html      morning game plan (js/plan/); plan-sw.js shows its notification
 scoreboard.html  longevity scoreboard (js/scoreboard/)
 styles.css     light/dark theme
 js/app/        OAuth PKCE flow, API client, caching, rendering

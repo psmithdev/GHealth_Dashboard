@@ -3,6 +3,7 @@ import { seal } from './vault.js';
 import { accessToken, SignInNeeded } from './google.js';
 import { getState, setState, upsertMetrics, SYNC_SOURCE } from './db.js';
 import { syncRecent, tick, status, localToday, shiftDay, RECENT_DAYS } from './sync.js';
+import { planReply, planTick, subscribe, unsubscribe, sendTest } from './plan.js';
 
 const MAX_RECORD_BYTES = 500 * 1024;
 const MAX_ROWS = 2000;
@@ -166,13 +167,28 @@ async function disconnect(env, { erase }) {
   const writes = [db.prepare("DELETE FROM sync_state WHERE key = 'connection'")];
   if (erase === true) {
     writes.push(
-      db.prepare("DELETE FROM sync_state"),
+      db.prepare("DELETE FROM sync_state WHERE key NOT IN ('push', 'push_keys')"), // phones stay subscribed
       db.prepare('DELETE FROM daily_metrics WHERE source = ?').bind(SYNC_SOURCE),
       db.prepare('DELETE FROM records WHERE source = ?').bind(SYNC_SOURCE),
     );
   }
   await db.batch(writes);
   return reply(await status(env));
+}
+
+async function morningPlan(env, q) {
+  if (!isDay(q.get('date'))) bad('date must be YYYY-MM-DD');
+  return reply(await planReply(env, q.get('date')));
+}
+async function pushOn(env, body, site) {
+  const problem = await subscribe(env, body, site);
+  if (problem) bad(problem);
+  return reply({ saved: true });
+}
+async function pushTest(env, { endpoint, date }) {
+  if (!isDay(date)) bad('date must be YYYY-MM-DD');
+  if (!await sendTest(env, endpoint, date)) throw new HttpError(502, 'the notification didn’t go through');
+  return reply({ sent: true });
 }
 
 async function api(request, env) {
@@ -199,6 +215,10 @@ async function api(request, env) {
     case 'POST /api/sync/connect': return connect(env, await readBody(request));
     case 'POST /api/sync/disconnect': return disconnect(env, await readBody(request));
     case 'POST /api/sync/run': await syncRecent(env); return reply(await status(env));
+    case 'GET /api/plan': return morningPlan(env, q);
+    case 'POST /api/push/subscribe': return pushOn(env, await readBody(request), url.origin);
+    case 'POST /api/push/unsubscribe': await unsubscribe(env, (await readBody(request)).endpoint); return reply({ saved: true });
+    case 'POST /api/push/test': return pushTest(env, await readBody(request));
     default:
   }
   if (path.startsWith('/api/records/')) return records(request, env, q, path.slice('/api/records/'.length).split('/'));
@@ -216,6 +236,6 @@ export default {
     }
   },
   async scheduled(event, env) {
-    await tick(env, event.scheduledTime);
+    if (!await planTick(env, event.scheduledTime)) await tick(env, event.scheduledTime);
   },
 };
