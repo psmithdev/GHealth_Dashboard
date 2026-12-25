@@ -1,22 +1,11 @@
 // Reads everything the packet needs from the site's own /api. Nothing is kept
 // in this browser: what the person types is saved to /api/records/visit/packet.
 import { isoDate, addDays, parseIso } from '../app/util.js';
+import { call } from '../app/private-api.js';
 import { METRICS, trendRange, RECENT_DAYS } from './model.js';
 
 const NOTES = './api/records/visit/packet';
 
-async function call(url, options = {}) {
-  let res;
-  try {
-    // manual: an expired login answers with a redirect to the login page
-    res = await fetch(url, { cache: 'no-store', redirect: 'manual', ...options });
-  } catch { throw new Error('Couldn’t reach your private storage. Check your connection and reload.'); }
-  if (res.type === 'opaqueredirect' || res.status === 401 || res.status === 403) throw new Error('Your sign-in to this site has expired. Reload the page.');
-  const body = await res.json().catch(() => null);
-  if (!body) throw new Error('This site has no private storage, which the packet reads from.');
-  if (!res.ok && res.status !== 404 && res.status !== 409) throw new Error('Your private storage answered with an error. Reload to try again.');
-  return { status: res.status, body };
-}
 const records = async (path) => (await call(`./api/records/${path}`)).body.records || [];
 const one = async (url) => { const { status, body } = await call(url); return status === 200 ? body : null; };
 

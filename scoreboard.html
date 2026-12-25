@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 'unsafe-inline' styles: the charts color their marks with style attributes -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Longevity scoreboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./scoreboard.css">
+<script type="module" src="./js/scoreboard/main.js"></script>
+</head>
+<body class="scoreboard">
+<main>
+  <nav class="sb-bar">
+    <a href="./" class="ghost-btn">← Dashboard</a>
+    <span id="sb-status" class="section-sub" role="status">Loading…</span>
+  </nav>
+  <h1>Longevity scoreboard</h1>
+  <p id="sb-error" class="banner error hidden" role="alert"></p>
+
+  <div id="sb-page" class="hidden">
+    <section class="card sb-top" aria-label="Summary">
+      <div>
+        <p class="sb-hero"><strong id="sb-count"></strong> <span id="sb-count-label"></span></p>
+        <p id="sb-about" class="section-sub"></p>
+        <button id="btn-profile" type="button" class="link-btn"></button>
+      </div>
+      <div>
+        <h2>Do first</h2>
+        <ol id="sb-first"></ol>
+      </div>
+    </section>
+    <div id="sb-cards" class="card-grid"></div>
+    <h2 id="sb-missing-title" class="sb-group">Not measured yet</h2>
+    <div id="sb-missing" class="card-grid"></div>
+    <p class="fineprint sb-notes">“Close” means within reach of the target: at least the average for your age for cardio fitness,
+      the 40th percentile for grip, 120 to 129 for the top blood pressure number, 6½ hours for sleep, and within 10% for ApoB and body fat.
+      Targets are for healthy adults. If your doctor gave you a different one, use theirs. This page isn’t a diagnosis.</p>
+  </div>
+</main>
+
+<dialog id="reading-dialog" aria-labelledby="reading-title">
+  <form id="reading-form" novalidate>
+    <h2 id="reading-title"></h2>
+    <p id="reading-help"></p>
+    <div id="reading-fields" class="sb-fields"></div>
+    <p id="reading-error" class="sb-form-error" role="alert"></p>
+    <div class="sb-actions">
+      <button type="button" class="ghost-btn" data-close>Cancel</button>
+      <button type="submit" class="primary-btn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="profile-dialog" aria-labelledby="profile-title">
+  <form id="profile-form" novalidate>
+    <h2 id="profile-title">Age and sex</h2>
+    <p>Fitness, grip and body fat targets depend on these. They’re saved in your private storage.</p>
+    <div class="sb-fields">
+      <label>Year you were born <input id="in-year" type="number" inputmode="numeric" step="1"></label>
+      <label>Sex
+        <select id="in-sex"><option value="">Choose</option><option value="male">Male</option><option value="female">Female</option></select>
+      </label>
+    </div>
+    <p id="profile-error" class="sb-form-error" role="alert"></p>
+    <div class="sb-actions">
+      <button type="button" class="ghost-btn" data-close>Cancel</button>
+      <button type="submit" class="primary-btn">Save</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
