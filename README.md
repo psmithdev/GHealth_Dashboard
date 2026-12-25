@@ -51,6 +51,12 @@ exact URL in your OAuth client's origins/redirect URIs.
   drill-down; click a night for its hypnogram.
 - **Workouts:** activity list with duration/distance/calories/HR; detail
   page adds an HR curve, GPS route map, pace splits and elevation profile.
+- **Labs:** add a blood test PDF (Quest, LabCorp, Randox and similar layouts),
+  check what was read, and each marker gets a chart with the range that lab
+  printed. Click a marker to see it above your resting HR, HRV, sleep and weight,
+  with an average for the 30 days before each test. A Whoop export (.zip) adds
+  that history. Units are converted (mmol/L → mg/dL and so on). PDFs are read in
+  the browser and never sent or kept.
 - Every chart has a **Table** toggle and **CSV** export. **Export all** saves
   every trend as one CSV: a row per day, for all loaded days. Light/dark theme
   follows your system.
@@ -66,7 +72,8 @@ exact URL in your OAuth client's origins/redirect URIs.
 - **Missing day:** a gap, not a zero — device likely wasn't worn/synced.
 - **Sign-in fails in one browser only:** re-paste credentials via "Change
   API credentials…" or try another profile.
-- Sign out (top right) revokes the token and clears local caches.
+- Sign out (top right) revokes the token and clears local caches. If lab results
+  are saved in the browser, it asks whether to delete those too.
 
 ## Layout
 
@@ -74,5 +81,8 @@ exact URL in your OAuth client's origins/redirect URIs.
 index.html     app shell: setup → sign-in → dashboard → detail pages
 styles.css     light/dark theme
 js/app/        OAuth PKCE flow, API client, caching, rendering
+js/labs/       lab report reader, marker list and units, storage
 js/charts/     hand-rolled SVG charts
+vendor/pdfjs/  Mozilla's pdf.js, loaded only when a PDF is opened
+test/          node --test test/*.test.mjs
 ```

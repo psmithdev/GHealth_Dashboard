@@ -5,7 +5,7 @@ import { goDetail } from './detail.js';
 const csvName = (title) => String(title || 'data')
   .toLowerCase().replace(/[^\w]+/g, '-').replace(/^-+|-+$/g, '') + '.csv';
 
-export function makeCard(parent, { title, sub, legendItems, render, table, detailKey }) {
+export function makeCard(parent, { title, sub, legendItems, render, table, detailKey, onOpen }) {
   const card = document.createElement('div');
   card.className = 'card';
   const head = document.createElement('div');
@@ -13,7 +13,7 @@ export function makeCard(parent, { title, sub, legendItems, render, table, detai
   const tw = document.createElement('div');
   const h = document.createElement('h3');
   h.className = 'card-title';
-  if (detailKey) {
+  if (detailKey || onOpen) {
     const link = document.createElement('button');
     link.type = 'button';
     link.className = 'card-link';
@@ -22,7 +22,7 @@ export function makeCard(parent, { title, sub, legendItems, render, table, detai
     chev.className = 'card-chevron';
     chev.textContent = '›';
     link.appendChild(chev);
-    link.addEventListener('click', () => goDetail(detailKey));
+    link.addEventListener('click', onOpen || (() => goDetail(detailKey)));
     h.appendChild(link);
   } else {
     h.textContent = title;

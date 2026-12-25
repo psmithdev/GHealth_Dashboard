@@ -13,8 +13,9 @@ import { progressRing } from './ring.js';
 import { routeMap } from './route-map.js';
 import { legend } from './legend.js';
 import { sleepSchedule } from './schedule.js';
+import { timeline } from './timeline.js';
 
 export const Charts = {
-  columnChart, stackedColumns, lineChart, tileTrend, stageTracks, progressRing, routeMap, legend, sleepSchedule,
+  columnChart, stackedColumns, lineChart, tileTrend, stageTracks, progressRing, routeMap, legend, sleepSchedule, timeline,
   emptyNote, compact, fmtNum, shortDate, longDate,
 };

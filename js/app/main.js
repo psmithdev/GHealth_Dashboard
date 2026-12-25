@@ -9,6 +9,8 @@ import { showWorkoutPage, wireWorkoutFilters } from './render/workouts.js';
 import { renderAll, renderTrends } from './render/today-trends.js';
 import { demoData } from './demo.js';
 import { exportTrends } from './export.js';
+import { isLabsHash, redrawLabs, wireLabs } from './render/labs.js';
+import { hasLocalLabs, clearLocalLabs } from '../labs/store.js';
 
 // ---------- dashboard bootstrap ----------
 async function showDashboard() {
@@ -49,7 +51,8 @@ new ResizeObserver((entries) => {
   if (first || !state.data) return;
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
-    if (state.currentWorkout != null) showWorkoutPage(state.currentWorkout);
+    if (isLabsHash()) redrawLabs();
+    else if (state.currentWorkout != null) showWorkoutPage(state.currentWorkout);
     else if (state.currentDetail) showDetailPage(state.currentDetail);
     else renderAll();
   }, 150);
@@ -90,6 +93,8 @@ $('#btn-edit-config').addEventListener('click', () => {
 });
 $('#btn-signout').addEventListener('click', () => {
   if (state.demo) { location.href = location.pathname; return; } // exit demo: drop ?demo and reload
+  // labs can't be fetched again the way Google data can, so ask before dropping them
+  if (hasLocalLabs() && confirm('Also delete the lab results and Whoop history saved in this browser?\n\nOK deletes them. Cancel keeps them here for next time.')) clearLocalLabs();
   if (location.hash) history.replaceState({}, '', location.pathname);
   signOut();
 });
@@ -99,6 +104,7 @@ $('#btn-back').addEventListener('click', () => {
 });
 $('#btn-refresh').addEventListener('click', () => showDashboard());
 wireWorkoutFilters();
+wireLabs();
 $('#btn-export').addEventListener('click', exportTrends);
 // ---------- custom date range (header) ----------
 function syncRangeButton() {
@@ -176,7 +182,8 @@ $('#range-picker').addEventListener('click', (ev) => {
 document.addEventListener('ghd:units', () => {
   if (!state.data) return;
   renderAll();
-  if (location.hash.length > 1) route();
+  if (isLabsHash()) redrawLabs();
+  else if (location.hash.length > 1) route();
 });
 
 // ---------- boot ----------
