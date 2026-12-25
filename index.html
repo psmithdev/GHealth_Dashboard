@@ -44,6 +44,18 @@
           <p id="range-err" class="fineprint" role="alert"></p>
         </form>
       </div>
+      <div id="sync-menu" class="range-menu hidden">
+        <button id="btn-sync" class="ghost-btn" aria-expanded="false" aria-controls="sync-pop">Auto-sync</button>
+        <div id="sync-pop" class="range-pop sync-pop hidden" role="group" aria-label="Automatic sync">
+          <p id="sync-text"></p>
+          <p id="sync-note" class="fineprint"></p>
+          <div class="range-actions">
+            <button type="button" id="sync-main" class="ghost-btn"></button>
+            <button type="button" id="sync-off" class="link-btn">Turn off</button>
+          </div>
+          <button type="button" id="sync-erase" class="link-btn">Turn off and erase synced data</button>
+        </div>
+      </div>
       <button id="btn-refresh" class="ghost-btn hidden" title="Re-fetch all data">Refresh</button>
       <button id="btn-signout" class="ghost-btn hidden">Sign out</button>
     </div>

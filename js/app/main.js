@@ -9,6 +9,7 @@ import { showWorkoutPage, wireWorkoutFilters } from './render/workouts.js';
 import { renderAll, renderTrends } from './render/today-trends.js';
 import { demoData } from './demo.js';
 import { exportTrends } from './export.js';
+import { initSync, refreshSync } from './sync.js';
 
 // ---------- dashboard bootstrap ----------
 async function showDashboard() {
@@ -22,6 +23,7 @@ async function showDashboard() {
   banner(null);
   const loading = loadData(); // seeds cached/pending placeholders synchronously, then refetches all
   route(); // immediate paint from cache (dashboard or a #m/… deep link)
+  refreshSync();
   try {
     await loading;
   } catch (e) {
@@ -99,6 +101,7 @@ $('#btn-back').addEventListener('click', () => {
 });
 $('#btn-refresh').addEventListener('click', () => showDashboard());
 wireWorkoutFilters();
+initSync();
 $('#btn-export').addEventListener('click', exportTrends);
 // ---------- custom date range (header) ----------
 function syncRangeButton() {

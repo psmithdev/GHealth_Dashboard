@@ -9,7 +9,8 @@ browser.
 
 **Plain static site.** The files talk to Google's OAuth and Health API
 directly from the browser. Your credentials, tokens and cached data live
-only in local storage — no server involved.
+only in local storage — no server involved, unless you turn on the optional
+[automatic sync](worker/README.md) in your own Cloudflare account.
 
 **Demo mode:** append `?demo=1` to the URL to try the UI with sample data —
 no Google account needed.
@@ -66,7 +67,9 @@ exact URL in your OAuth client's origins/redirect URIs.
 - **Missing day:** a gap, not a zero — device likely wasn't worn/synced.
 - **Sign-in fails in one browser only:** re-paste credentials via "Change
   API credentials…" or try another profile.
-- Sign out (top right) revokes the token and clears local caches.
+- Sign out (top right) revokes the token and clears local caches. While
+  automatic sync is on it only clears this browser, because revoking would stop
+  the sync too; turn that off first to revoke everything.
 
 ## Layout
 
@@ -75,4 +78,5 @@ index.html     app shell: setup → sign-in → dashboard → detail pages
 styles.css     light/dark theme
 js/app/        OAuth PKCE flow, API client, caching, rendering
 js/charts/     hand-rolled SVG charts
+worker/        optional: daily sync to private storage (Cloudflare)
 ```

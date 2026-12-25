@@ -1,0 +1,23 @@
+// Copy to wrangler.jsonc (ignored by git) and fill in the three values marked <...>.
+{
+  "name": "ghealth-dashboard",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false, // preview addresses could sit outside the Cloudflare Access login
+  "assets": {
+    "directory": "../", // the static site; ../.assetsignore keeps everything else out
+    "run_worker_first": ["/api/*"]
+  },
+  // Every 15 minutes: usually nothing is due. See src/sync.js.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "health", "database_id": "<from: wrangler d1 create health>" }
+  ],
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "https://<your-team>.cloudflareaccess.com",
+    "ACCESS_AUD": "<the Access application's audience tag>",
+    "BACKFILL_FROM": "2023-01-01"
+  }
+  // Secret, set with `wrangler secret put SYNC_KEY`: 32 random bytes, base64.
+}

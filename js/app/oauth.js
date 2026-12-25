@@ -1,6 +1,6 @@
 import { store } from './util.js';
 import { show } from './ui.js';
-import { AUTH_URL, TOKEN_URL, REVOKE_URL, SCOPES, REDIRECT_URI, CFG_KEY, TOK_KEY, CACHE_KEY, OAUTH_KEY } from './constants.js';
+import { AUTH_URL, TOKEN_URL, REVOKE_URL, SCOPES, REDIRECT_URI, CFG_KEY, TOK_KEY, CACHE_KEY, OAUTH_KEY, SYNC_KEY } from './constants.js';
 
 const b64url = (buf) =>
   btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -117,7 +117,9 @@ export async function signOut() {
   // clear local data first, so a slow or hung revoke can't delay it
   store.del(TOK_KEY);
   store.del(CACHE_KEY);
-  if (tok && tok.refresh_token) {
+  // Revoking cancels every key from this Google sign-in, so it would also stop
+  // automatic sync. That has its own off switch.
+  if (tok && tok.refresh_token && !store.get(SYNC_KEY)) {
     // best effort, bounded: keepalive lets it finish after the reload
     await Promise.race([
       fetch(REVOKE_URL, {
