@@ -1,4 +1,5 @@
 .*
 *.md
 worker
+test
 node_modules

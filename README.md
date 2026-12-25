@@ -56,6 +56,9 @@ exact URL in your OAuth client's origins/redirect URIs.
   supplements and energy from a phone. Works without a Google sign-in;
   entries stay in that browser, or sync through the
   site's own `/api` where the host has one. Try it with `checkin.html?demo=1`.
+- **Doctor packet** (`packet.html`): labs, 90-day averages, supplements and your
+  questions on one page to print or save as a PDF. Needs the site's `/api`
+  (see `worker/`). Try it with `packet.html?demo=1`.
 - Every chart has a **Table** toggle and **CSV** export. **Export all** saves
   every trend as one CSV: a row per day, for all loaded days. Light/dark theme
   follows your system.
@@ -80,6 +83,7 @@ exact URL in your OAuth client's origins/redirect URIs.
 ```
 index.html     app shell: setup → sign-in → dashboard → detail pages
 checkin.html   daily check-in page (js/checkin/)
+packet.html    doctor visit packet (js/packet/)
 styles.css     light/dark theme
 js/app/        OAuth PKCE flow, API client, caching, rendering
 js/charts/     hand-rolled SVG charts
