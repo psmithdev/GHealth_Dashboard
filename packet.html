@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Doctor visit packet</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./packet.css">
+<script type="module" src="./js/packet/main.js"></script>
+</head>
+<body class="packet">
+<main>
+  <nav class="pk-bar">
+    <a href="./" class="ghost-btn">← Dashboard</a>
+    <span id="pk-status" class="section-sub" role="status"></span>
+    <button id="btn-print" class="primary-btn" disabled>Print or save as PDF</button>
+  </nav>
+  <p id="pk-error" class="banner error hidden" role="alert"></p>
+
+  <article id="pk-page" aria-busy="true">
+    <h1>Doctor visit packet</h1>
+    <p id="pk-date" class="section-sub"></p>
+    <div id="pk-about"></div>
+    <section><h2>What I’d like to ask</h2><div id="pk-questions"></div></section>
+    <section><h2>Lab results to discuss</h2><div id="pk-labs"></div></section>
+    <section><h2>Sleep, heart rate and activity</h2><div id="pk-trends"></div></section>
+    <section><h2>Medicines and supplements</h2><div id="pk-meds"></div></section>
+    <section><h2>Background</h2><div id="pk-background"></div></section>
+    <section><h2>Other lab results</h2><div id="pk-other"></div></section>
+    <p class="fineprint">Put together automatically from my own records. It isn’t a diagnosis.</p>
+  </article>
+</main>
+</body>
+</html>
