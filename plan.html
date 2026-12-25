@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="Game plan">
+<title>Morning game plan</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./plan.css">
+<!-- use-credentials: the manifest must load on hosts that sit behind a login -->
+<link rel="manifest" href="./plan.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="./plan-icon.png">
+<link rel="apple-touch-icon" href="./plan-icon.png">
+<script type="module" src="./js/plan/main.js"></script>
+</head>
+<body class="plan">
+<main>
+  <p id="gp-date" class="section-sub"></p>
+  <p id="gp-error" class="banner error hidden" role="alert"></p>
+
+  <div id="gp-plan" aria-live="polite" aria-busy="true"><p class="gp-loading">Reading last night…</p></div>
+
+  <section id="gp-feel-box" class="hidden">
+    <h2 id="h-feel">How do you feel?</h2>
+    <div id="gp-feel" class="gp-feel" role="group" aria-labelledby="h-feel"></div>
+  </section>
+
+  <div id="gp-more"></div>
+
+  <section id="gp-push" class="gp-card hidden">
+    <h2>Morning notification</h2>
+    <p id="push-text"></p>
+    <div id="push-controls" class="gp-row hidden">
+      <label>Send at <input id="push-time" type="time" min="04:00" max="12:00" step="900"></label>
+      <button id="push-on" class="primary-btn">Turn on</button>
+      <button id="push-test" class="ghost-btn hidden">Send a test</button>
+      <button id="push-off" class="ghost-btn hidden">Turn off</button>
+    </div>
+    <p id="push-status" class="section-sub" role="status"></p>
+  </section>
+
+  <footer class="gp-foot">
+    <a href="./checkin.html" class="ghost-btn">Check in</a>
+    <a href="./" class="ghost-btn">Dashboard</a>
+  </footer>
+  <p class="fineprint">A training guide from your own numbers, not medical advice.</p>
+</main>
+</body>
+</html>

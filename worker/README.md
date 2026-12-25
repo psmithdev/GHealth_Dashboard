@@ -13,6 +13,9 @@ hours, without the page being open. It fits the free plan.
 - **What other features save:** check-ins, labs, settings.
 - **A Google sign-in key**, encrypted with a second key (`SYNC_KEY`) that is kept
   apart from the database, in the Worker's secrets.
+- **Phones that want the morning notification:** their push address and the
+  chosen time. The text is encrypted for that phone, so Apple's or Google's push
+  service can't read it. **Turn off** in the game plan page removes the address.
 
 GPS routes and minute-by-minute heart rate are not stored. The Google key is the
 one the dashboard already uses. It is read-only, but its permissions do include
@@ -62,6 +65,8 @@ or `null`, never zero.
 | `GET /api/records/KIND` | `?from=&to=` optional |
 | `GET`, `PUT`, `DELETE /api/records/KIND/ID` | save `{date, updatedAt, data}`; the newest `updatedAt` wins, a stale save gets 409 |
 | `GET /api/status` | sync state |
+| `GET /api/plan?date=` | the morning game plan for a day |
+| `POST /api/push/subscribe`, `unsubscribe`, `test` | the morning notification for one device |
 
 ## Tests
 
