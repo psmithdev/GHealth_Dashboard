@@ -9,6 +9,7 @@ import { statRow, seriesStats, appendTable, cardWrap } from './cards.js';
 import { navFlag } from '../nav-state.js';
 import { showWorkoutPage } from './workouts.js';
 import { renderAll } from './today-trends.js';
+import { isLabsHash, showLabs, leaveLabs } from './labs.js';
 
 // HR zone stack (LIGHT→PEAK, matching the API enum) — shared by the trends
 // card and the detail page.
@@ -228,6 +229,8 @@ export function showDetailPage(key) {
 }
 export function route() {
   if (!state.data) return;
+  if (isLabsHash()) return showLabs();
+  leaveLabs();
   const m = location.hash.match(/^#m\/(\w+)$/);
   const key = m && m[1];
   if (key && (key === 'sleep' || METRIC_DETAILS[key])) return showDetailPage(key);

@@ -52,6 +52,12 @@ exact URL in your OAuth client's origins/redirect URIs.
   drill-down; click a night for its hypnogram.
 - **Workouts:** activity list with duration/distance/calories/HR; detail
   page adds an HR curve, GPS route map, pace splits and elevation profile.
+- **Labs:** add a blood test PDF (Quest, LabCorp, Randox and similar layouts),
+  check what was read, and each marker gets a chart with the range that lab
+  printed. Click a marker to see it above your resting HR, HRV, sleep and weight,
+  with an average for the 30 days before each test. A Whoop export (.zip) adds
+  that history. Units are converted (mmol/L → mg/dL and so on). PDFs are read in
+  the browser and never sent or kept.
 - **Daily check-in** (`checkin.html`): tap in gym, sauna, red light,
   supplements and energy from a phone. Works without a Google sign-in;
   entries stay in that browser, or sync through the
@@ -76,7 +82,8 @@ exact URL in your OAuth client's origins/redirect URIs.
   API credentials…" or try another profile.
 - Sign out (top right) revokes the token and clears local caches. While
   automatic sync is on it only clears this browser, because revoking would stop
-  the sync too; turn that off first to revoke everything.
+  the sync too; turn that off first to revoke everything. If lab
+  results are saved in the browser, it asks whether to delete those too.
 
 ## Layout
 
@@ -86,6 +93,9 @@ checkin.html   daily check-in page (js/checkin/)
 packet.html    doctor visit packet (js/packet/)
 styles.css     light/dark theme
 js/app/        OAuth PKCE flow, API client, caching, rendering
+js/labs/       lab report reader, marker list and units, storage
 js/charts/     hand-rolled SVG charts
+vendor/pdfjs/  Mozilla's pdf.js, loaded only when a PDF is opened
+test/          node --test test/*.test.mjs
 worker/        optional: daily sync to private storage (Cloudflare)
 ```
