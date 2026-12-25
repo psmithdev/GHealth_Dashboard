@@ -1,6 +1,6 @@
 import { $, isoDate, addDays, parseIso, downloadCsv } from '../app/util.js';
 import { THEME_KEY } from '../app/constants.js';
-import { siteStorage, memoryStorage } from './storage.js';
+import { siteStorage, memoryStorage, REPLACED } from './storage.js';
 import { ENERGY, defaultItems, emptyDay, isLogged, visibleItems, applyEdits, csvTable } from './model.js';
 
 const demo = new URLSearchParams(location.search).has('demo');
@@ -120,13 +120,18 @@ let saves = Promise.resolve(); // one at a time, so an older save can't land las
 let saveNo = 0;
 function save() {
   const mine = ++saveNo;
-  day.updatedAt = Date.now();
+  day.updatedAt = Math.max(Date.now(), day.updatedAt + 1); // a slow clock must not lose to the version it edits
   const copy = structuredClone(day);
   week.set(copy.date, copy);
   renderHead();
   status('Saving…');
   saves = saves.then(() => storage.putDay(copy)).then(
-    (msg) => { if (mine === saveNo) { status(msg); error(''); } },
+    (msg) => {
+      if (mine !== saveNo) return;
+      error('');
+      if (msg === REPLACED) openDay(day.date).then(() => status(msg));
+      else status(msg);
+    },
     () => { status(''); error("That didn't save. Your next tap will try again."); },
   );
 }
@@ -155,11 +160,12 @@ $('#day-next').addEventListener('click', () => { if (day.date < today) openDay(s
 
 // Phones keep the page alive for days: on return, pick up other devices' edits,
 // and move on to the new day if it was left open on the old "today".
-document.addEventListener('visibilitychange', () => {
+document.addEventListener('visibilitychange', async () => {
   if (document.hidden) { flushNote(); return; }
   if ($('#items-dialog').open) return;
   const wasToday = day.date === today;
   today = todayIso();
+  try { items = (await storage.getItems()) || items; } catch { /* keep the lists on screen */ }
   openDay(wasToday ? today : day.date);
 });
 
@@ -212,7 +218,7 @@ $('#btn-csv').addEventListener('click', async () => {
   flushNote();
   await saves;
   try {
-    const { head, rows } = csvTable(await storage.getDays('0000-01-01', today), items);
+    const { head, rows } = csvTable(await storage.getDays(shift(today, -3650), today), items);
     if (!rows.length) { status('Nothing logged yet.'); return; }
     downloadCsv(`check-ins-to-${today}.csv`, head, rows);
   } catch {

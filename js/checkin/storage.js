@@ -16,6 +16,8 @@ const SYNCED_KEY = 'ghd_checkin_synced'; // {date or 'items': updatedAt that /ap
 const DAY_URL = './api/records/checkin';
 const ITEMS_URL = './api/records/setting/checkin';
 
+// Something newer was already stored, so this save was dropped: reload the day.
+export const REPLACED = 'Updated from your other device. Check it and tap again if needed.';
 const LOCAL = 'Saved in this browser only';
 const REMOTE = 'Saved to your private storage';
 const WAITING = 'Saved on this device. It will sync when the connection is back.';
@@ -62,26 +64,38 @@ async function call(url, options = {}) {
   return { status: res.status, body: await res.json().catch(() => null) };
 }
 
-async function push(url, key, updatedAt, date, data, take) {
+// -> true if the save was kept, false if a newer record replaced it
+async function push(url, key, updatedAt, date, data, take, restamp) {
   const { status, body } = await call(url, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ date, updatedAt, data }),
   });
-  if (status === 409 && body && body.record) take(body.record);
-  else if (body && body.saved) markSynced(key, updatedAt);
-  else throw new ApiError(WAITING);
+  if (status === 409 && body && body.record) { take(body.record); return false; }
+  if (!body || !body.saved) throw new ApiError(WAITING);
+  // A clock running ahead gets its time lowered; keep the stored one, or this
+  // copy would look newer than later edits from other devices.
+  const at = body.updatedAt || updatedAt;
+  if (at !== updatedAt) restamp(at);
+  markSynced(key, at);
+  return true;
 }
-const pushDay = (day) => push(`${DAY_URL}/${day.date}`, day.date, day.updatedAt, day.date, day, takeDay);
-const pushItems = (it) => push(ITEMS_URL, 'items', it.updatedAt, null, it.items, takeItems);
+const pushDay = (day) => push(`${DAY_URL}/${day.date}`, day.date, day.updatedAt, day.date, day,
+  (rec) => { saveDay({ ...rec.data, date: rec.date, updatedAt: rec.updatedAt }); markSynced(rec.date, rec.updatedAt); },
+  (updatedAt) => { if (localDay(day.date).updatedAt === day.updatedAt) saveDay({ ...day, updatedAt }); });
+const pushItems = (it) => push(ITEMS_URL, 'items', it.updatedAt, null, it.items,
+  (rec) => { store.set(ITEMS_KEY, { updatedAt: rec.updatedAt, items: rec.data }); markSynced('items', rec.updatedAt); },
+  (updatedAt) => store.set(ITEMS_KEY, { ...it, updatedAt }));
 
-// Send everything /api hasn't confirmed.
+// Send everything /api hasn't confirmed. -> false if any of it was replaced
 async function pushPending() {
+  let kept = true;
   const items = store.get(ITEMS_KEY);
-  if (items && !isSynced('items', items.updatedAt)) await pushItems(items);
+  if (items && !isSynced('items', items.updatedAt)) kept = await pushItems(items) && kept;
   for (const day of Object.values(store.get(DAYS_KEY) || {})) {
-    if (!isSynced(day.date, day.updatedAt)) await pushDay(day);
+    if (!isSynced(day.date, day.updatedAt)) kept = await pushDay(day) && kept;
   }
+  return kept;
 }
 
 // Only a real answer from /api/status decides this; a failed call leaves it open.
@@ -98,8 +112,7 @@ async function hasApi() {
 async function sync(fn) {
   try {
     if (!await hasApi()) return LOCAL;
-    await fn();
-    return REMOTE;
+    return await fn() === false ? REPLACED : REMOTE;
   } catch (e) {
     if (e instanceof ApiError) return e.label;
     throw e;
@@ -120,14 +133,19 @@ export const siteStorage = {
     return sync(pushPending);
   },
   async getItems() {
-    await sync(async () => {
+    const result = await sync(async () => {
       const { status, body } = await call(ITEMS_URL);
       if (status === 200 && body) takeItems(body);
     });
-    return (store.get(ITEMS_KEY) || {}).items || null;
+    const { items } = store.get(ITEMS_KEY) || {};
+    // Not knowing the list is different from having none: starting over from the
+    // defaults here could overwrite the real one.
+    if (!items && result !== LOCAL && result !== REMOTE) throw new Error(result);
+    return items || null;
   },
   async putItems(items) {
-    store.set(ITEMS_KEY, { updatedAt: Date.now(), items });
+    const last = (store.get(ITEMS_KEY) || {}).updatedAt || 0;
+    store.set(ITEMS_KEY, { updatedAt: Math.max(Date.now(), last + 1), items });
     return sync(pushPending);
   },
 };
