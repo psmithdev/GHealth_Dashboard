@@ -156,6 +156,7 @@ body {
   background: var(--surface); border: none; color: var(--ink-2);
   padding: 7px 16px; border-radius: 999px; box-shadow: var(--card-shadow);
 }
+a.ghost-btn { text-decoration: none; }
 .ghost-btn:hover { color: var(--ink); }
 .ghost-btn:disabled { color: var(--muted); opacity: 0.6; cursor: default; }
 .theme-btn { display: inline-flex; align-items: center; gap: 6px; }

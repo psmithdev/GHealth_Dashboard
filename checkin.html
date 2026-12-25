@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="Check-in">
+<title>Daily check-in</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./checkin.css">
+<!-- use-credentials: the manifest must load on hosts that sit behind a login -->
+<link rel="manifest" href="./checkin.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="./checkin-icon.png">
+<link rel="apple-touch-icon" href="./checkin-icon.png">
+<script type="module" src="./js/checkin/main.js"></script>
+</head>
+<body class="checkin">
+
+<main>
+  <header class="ci-head">
+    <button id="day-prev" class="ci-nav" aria-label="Previous day">‹</button>
+    <div class="ci-day" aria-live="polite">
+      <h1 id="day-title"></h1>
+      <span id="day-date" class="section-sub"></span>
+    </div>
+    <button id="day-next" class="ci-nav" aria-label="Next day">›</button>
+  </header>
+
+  <div id="ci-week" class="ci-week" role="group" aria-label="Last 7 days"></div>
+  <p id="ci-error" class="banner error hidden" role="alert"></p>
+
+  <section aria-labelledby="h-habits">
+    <h2 id="h-habits">Did you do it?</h2>
+    <div id="ci-habits" class="ci-habits"></div>
+  </section>
+
+  <section aria-labelledby="h-supps">
+    <div class="ci-row">
+      <h2 id="h-supps">Supplements</h2>
+      <button id="supps-all" class="link-btn hidden">All taken</button>
+    </div>
+    <div id="ci-supps" class="ci-supps"></div>
+  </section>
+
+  <section aria-labelledby="h-energy">
+    <h2 id="h-energy">Energy</h2>
+    <div id="ci-energy" class="ci-energy" role="group" aria-labelledby="h-energy"></div>
+  </section>
+
+  <section>
+    <h2><label for="ci-note">Note</label></h2>
+    <textarea id="ci-note" rows="2" maxlength="500" placeholder="Optional"></textarea>
+  </section>
+
+  <p id="ci-status" class="ci-status" role="status"></p>
+
+  <footer class="ci-foot">
+    <button id="btn-items" class="ghost-btn">Edit lists</button>
+    <button id="btn-csv" class="ghost-btn">Download CSV</button>
+    <a href="./" class="ghost-btn">Dashboard</a>
+  </footer>
+</main>
+
+<dialog id="items-dialog" aria-labelledby="h-items">
+  <form id="items-form">
+    <h2 id="h-items">Edit lists</h2>
+    <h3>Habits</h3>
+    <div id="edit-habits"></div>
+    <button type="button" class="link-btn" data-add="habits">+ Add a habit</button>
+    <h3>Supplements</h3>
+    <div id="edit-supplements"></div>
+    <button type="button" class="link-btn" data-add="supplements">+ Add a supplement</button>
+    <p class="fineprint">Removing something hides it from new days. Days you already logged keep it.</p>
+    <div class="ci-foot">
+      <button type="button" id="items-cancel" class="ghost-btn">Cancel</button>
+      <button type="submit" class="primary-btn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>

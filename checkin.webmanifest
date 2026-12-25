@@ -1,0 +1,9 @@
+{
+  "name": "Daily check-in",
+  "short_name": "Check-in",
+  "start_url": "./checkin.html",
+  "display": "standalone",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "icons": [{ "src": "./checkin-icon.png", "sizes": "512x512", "type": "image/png" }]
+}
