@@ -1,0 +1,62 @@
+/* Longevity scoreboard. Colors come from styles.css, plus an amber for "Close". */
+.scoreboard { --close-bg: #fef0d9; --close-fg: #7a4300; }
+@media (prefers-color-scheme: dark) { .scoreboard { --close-bg: #3a2a10; --close-fg: #fbbf24; } }
+:root[data-theme="light"] .scoreboard { --close-bg: #fef0d9; --close-fg: #7a4300; }
+:root[data-theme="dark"] .scoreboard { --close-bg: #3a2a10; --close-fg: #fbbf24; }
+
+.scoreboard main { padding: 16px 16px 48px; }
+.scoreboard h1 { font-size: 26px; line-height: 1.2; margin: 14px 0; }
+.scoreboard h2 { font-size: 16px; margin: 0; }
+.scoreboard p { margin: 0; }
+.scoreboard :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scoreboard a { color: var(--accent); }
+.scoreboard a.ghost-btn { color: var(--ink-2); }
+.sb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.sb-top { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 20px 32px; padding: 22px 24px; margin-bottom: 14px; }
+.sb-hero { font-size: 16px; font-weight: 600; }
+.sb-hero strong { font-size: 52px; line-height: 1.1; font-weight: 700; margin-right: 4px; }
+.sb-top ol { margin: 8px 0 0; padding-left: 20px; }
+.sb-top li { margin-bottom: 6px; }
+
+.sb-card { display: flex; flex-direction: column; gap: 6px; padding-bottom: 16px; scroll-margin-top: 12px; overflow: visible; }
+.sb-card .card-head { margin: 0; align-items: center; }
+.sb-value { font-size: 32px; font-weight: 700; line-height: 1.2; }
+.sb-value .unit { font-size: 14px; font-weight: 600; color: var(--ink-2); margin-left: 4px; }
+.sb-sub { font-size: 13px; color: var(--ink-2); }
+.pill-close { background: var(--close-bg); color: var(--close-fg); }
+.sb-chart { position: relative; height: 120px; }
+.sb-chart svg { display: block; width: 100%; }
+.scoreboard .sb-group { margin: 26px 0 12px; font-size: 18px; }
+.scoreboard .sb-notes { margin-top: 18px; }
+.sb-chart .axis-text { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.sb-target { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.scoreboard .sb-next { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--grid); }
+.sb-urgent { color: var(--bad); font-weight: 600; }
+.sb-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+/* opening one list of readings must not stretch its neighbours */
+.scoreboard .card-grid:has(details[open]) { align-items: start; }
+.sb-foot .ghost-btn { border: 1px solid var(--border); }
+.sb-card summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); padding: 6px 0; }
+.sb-card .data-table .link-btn { font-size: 12px; padding: 4px 0; }
+
+.scoreboard dialog {
+  width: min(420px, calc(100vw - 24px)); max-height: 88dvh; padding: 22px; border: 0; border-radius: 22px;
+  background: var(--surface); color: var(--ink);
+}
+.scoreboard dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+.scoreboard dialog h2 { font-size: 18px; margin-bottom: 6px; }
+.sb-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 8px; }
+.sb-fields label { font-size: 13px; font-weight: 600; }
+/* 16px or larger: iOS zooms the page when a smaller field gets focus */
+.sb-fields input, .sb-fields select {
+  display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; font: inherit; font-size: 16px; font-weight: 400;
+  color: var(--ink); background: var(--page); border: 1px solid var(--border); border-radius: 12px;
+}
+.sb-form-error { color: var(--bad); font-size: 13px; min-height: 20px; }
+.sb-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 8px; }
+.scoreboard .primary-btn:disabled { opacity: 0.5; cursor: default; }
+/* white on the dark theme's pale blue is too faint to read */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scoreboard .primary-btn { color: #0a0a0b; } }
+:root[data-theme="dark"] .scoreboard .primary-btn { color: #0a0a0b; }
+@media (max-width: 640px) { .sb-top { grid-template-columns: 1fr; } }
