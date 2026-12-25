@@ -18,6 +18,7 @@ export const CFG_KEY = 'ghd_config';
 export const TOK_KEY = 'ghd_tokens';
 export const CACHE_KEY = 'ghd_cache_v3';
 export const THEME_KEY = 'ghd_theme';
+export const SYNC_KEY = 'ghd_autosync'; // set while the server syncs with this Google sign-in
 export const OAUTH_KEY = 'ghd_oauth_pending';
 
 export const DAY_MS = 86400000;

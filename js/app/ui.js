@@ -52,4 +52,5 @@ export function show(view) {
   // no custom range in demo mode: demo data is generated around today
   $('#range-menu').classList.toggle('hidden', !authed || new URLSearchParams(location.search).has('demo'));
   $('#btn-signout').classList.toggle('hidden', !authed);
+  if (!authed) $('#sync-menu').classList.add('hidden'); // shown again once the server answers
 }

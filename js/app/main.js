@@ -11,6 +11,7 @@ import { demoData } from './demo.js';
 import { exportTrends } from './export.js';
 import { isLabsHash, redrawLabs, wireLabs } from './render/labs.js';
 import { hasLocalLabs, clearLocalLabs } from '../labs/store.js';
+import { initSync, refreshSync } from './sync.js';
 
 // ---------- dashboard bootstrap ----------
 async function showDashboard() {
@@ -24,6 +25,7 @@ async function showDashboard() {
   banner(null);
   const loading = loadData(); // seeds cached/pending placeholders synchronously, then refetches all
   route(); // immediate paint from cache (dashboard or a #m/… deep link)
+  refreshSync();
   try {
     await loading;
   } catch (e) {
@@ -105,6 +107,7 @@ $('#btn-back').addEventListener('click', () => {
 $('#btn-refresh').addEventListener('click', () => showDashboard());
 wireWorkoutFilters();
 wireLabs();
+initSync();
 $('#btn-export').addEventListener('click', exportTrends);
 // ---------- custom date range (header) ----------
 function syncRangeButton() {

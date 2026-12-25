@@ -1,5 +1,5 @@
 import { isoDate, civilToIso } from './util.js';
-import { unionOf } from './api.js';
+import { unionOf } from './parse.js';
 
 const STAGE_MAP = {
   DEEP: 'deep', LIGHT: 'light', REM: 'rem',

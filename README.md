@@ -9,7 +9,8 @@ browser.
 
 **Plain static site.** The files talk to Google's OAuth and Health API
 directly from the browser. Your credentials, tokens and cached data live
-only in local storage — no server involved.
+only in local storage — no server involved, unless you turn on the optional
+[automatic sync](worker/README.md) in your own Cloudflare account.
 
 **Demo mode:** append `?demo=1` to the URL to try the UI with sample data —
 no Google account needed.
@@ -57,6 +58,10 @@ exact URL in your OAuth client's origins/redirect URIs.
   with an average for the 30 days before each test. A Whoop export (.zip) adds
   that history. Units are converted (mmol/L → mg/dL and so on). PDFs are read in
   the browser and never sent or kept.
+- **Daily check-in** (`checkin.html`): tap in gym, sauna, red light,
+  supplements and energy from a phone. Works without a Google sign-in;
+  entries stay in that browser, or sync through the
+  site's own `/api` where the host has one. Try it with `checkin.html?demo=1`.
 - Every chart has a **Table** toggle and **CSV** export. **Export all** saves
   every trend as one CSV: a row per day, for all loaded days. Light/dark theme
   follows your system.
@@ -72,17 +77,21 @@ exact URL in your OAuth client's origins/redirect URIs.
 - **Missing day:** a gap, not a zero — device likely wasn't worn/synced.
 - **Sign-in fails in one browser only:** re-paste credentials via "Change
   API credentials…" or try another profile.
-- Sign out (top right) revokes the token and clears local caches. If lab results
-  are saved in the browser, it asks whether to delete those too.
+- Sign out (top right) revokes the token and clears local caches. While
+  automatic sync is on it only clears this browser, because revoking would stop
+  the sync too; turn that off first to revoke everything. If lab
+  results are saved in the browser, it asks whether to delete those too.
 
 ## Layout
 
 ```
 index.html     app shell: setup → sign-in → dashboard → detail pages
+checkin.html   daily check-in page (js/checkin/)
 styles.css     light/dark theme
 js/app/        OAuth PKCE flow, API client, caching, rendering
 js/labs/       lab report reader, marker list and units, storage
 js/charts/     hand-rolled SVG charts
 vendor/pdfjs/  Mozilla's pdf.js, loaded only when a PDF is opened
 test/          node --test test/*.test.mjs
+worker/        optional: daily sync to private storage (Cloudflare)
 ```
