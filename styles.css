@@ -510,7 +510,8 @@ svg.viz-spark { display: block; max-width: 100%; }
   .topbar-inner { padding: 10px 14px 8px; gap: 8px; }
   .brand { min-width: 0; }
   .brand h1 { overflow: hidden; text-overflow: ellipsis; }
-  .topbar-actions { gap: 6px; flex-shrink: 0; }
+  .topbar-inner { flex-wrap: wrap; }
+  .topbar-actions { gap: 6px; flex-wrap: wrap; }
   .ghost-btn { padding: 7px 11px; }
   .onboard-card { padding: 24px 22px 20px; margin: 2vh auto; }
 }
@@ -527,6 +528,14 @@ svg.viz-spark { display: block; max-width: 100%; }
   box-shadow: 0 8px 28px rgba(0, 0, 0, .14), 0 0 0 1px var(--border, rgba(0, 0, 0, .06));
 }
 .range-pop.hidden { display: none; }
+@media (max-width: 640px) { /* hang from the header, so a popup can't run off the side */
+  .range-menu { position: static; }
+  .range-pop { right: 14px; top: calc(100% + 4px); }
+}
+.sync-pop { width: min(300px, calc(100vw - 32px)); justify-items: start; }
+.sync-pop p { margin: 0; font-size: 14px; line-height: 1.45; }
+.sync-pop .range-actions { width: 100%; }
+#btn-sync.needs-you { color: var(--ink); font-weight: 600; }
 .range-pop label { display: grid; gap: 4px; font-size: 13px; color: var(--muted, inherit); }
 .range-pop input[type="date"] { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border, #ccc); background: var(--surface); color: inherit; }
 .range-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
