@@ -1,0 +1,78 @@
+/* Daily check-in: one thumb, big targets. Colors come from styles.css. */
+.checkin main {
+  max-width: 480px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+}
+.checkin button, .checkin textarea, .checkin input { font: inherit; touch-action: manipulation; }
+.checkin h2 { font-size: 15px; margin: 22px 0 8px; }
+.checkin h3 { font-size: 13px; margin: 18px 0 6px; color: var(--muted); }
+.checkin :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.ci-head { display: flex; align-items: center; justify-content: space-between; }
+.ci-day { text-align: center; }
+.ci-day h1 { font-size: 24px; line-height: 1.2; margin: 0; }
+.checkin .ci-nav {
+  width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--surface); color: var(--ink); font-size: 24px; line-height: 1;
+  box-shadow: var(--card-shadow);
+}
+.ci-nav:disabled { opacity: 0.35; cursor: default; }
+
+.ci-week { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 14px; }
+.checkin .ci-weekday {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0;
+  border: 0; border-radius: 14px; background: none; color: var(--muted); font-size: 12px; cursor: pointer;
+}
+.ci-weekday[aria-current] { background: var(--surface); color: var(--ink); box-shadow: var(--card-shadow); }
+.ci-daynum {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--axis); font-weight: 600; color: var(--ink-2);
+}
+.ci-daynum.logged { background: var(--pill-good-bg); border-color: var(--good); color: var(--good); }
+
+.ci-habits { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
+.ci-supps { display: grid; gap: 8px; }
+.checkin .ci-toggle {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px;
+  border: 1.5px solid transparent; border-radius: 16px; cursor: pointer; text-align: left;
+  background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 600;
+  box-shadow: var(--card-shadow);
+}
+.ci-name { min-width: 0; overflow-wrap: anywhere; }
+.ci-habits .ci-toggle { flex-direction: column; justify-content: center; min-height: 104px; text-align: center; }
+.ci-check {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid var(--axis); color: transparent; font-size: 15px; line-height: 1;
+}
+.ci-toggle[aria-pressed="true"] { background: var(--pill-good-bg); border-color: var(--good); }
+.ci-toggle[aria-pressed="true"] .ci-check { background: var(--good); border-color: var(--good); color: var(--page); }
+
+.ci-row { display: flex; align-items: baseline; justify-content: space-between; }
+.checkin .link-btn { min-height: 44px; font-size: 14px; justify-self: start; }
+
+.ci-energy { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.checkin .ci-level {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; padding: 6px 2px;
+  border: 1.5px solid transparent; border-radius: 14px; background: var(--surface); color: var(--ink);
+  font-size: 12px; cursor: pointer; box-shadow: var(--card-shadow);
+}
+.ci-level strong { font-size: 18px; line-height: 1.3; }
+.ci-level[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* 16px or larger: iOS zooms the page when a smaller field gets focus */
+.checkin textarea, .checkin dialog input {
+  width: 100%; padding: 12px 14px; font-size: 16px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+}
+.checkin textarea { resize: vertical; display: block; }
+.ci-status { min-height: 21px; margin: 12px 0; text-align: center; color: var(--muted); font-size: 13px; }
+.ci-foot { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.checkin .ci-foot > * { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; }
+
+.checkin dialog {
+  width: min(440px, calc(100vw - 24px)); max-height: 88dvh; padding: 4px 18px 18px;
+  border: 0; border-radius: 22px; background: var(--page); color: var(--ink);
+}
+.checkin dialog::backdrop { background: rgba(0, 0, 0, 0.5); }
+.ci-edit-row { display: flex; gap: 6px; margin-bottom: 8px; }
+.checkin .ci-remove { flex: none; width: 44px; border: 0; background: none; color: var(--muted); font-size: 22px; cursor: pointer; }

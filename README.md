@@ -51,6 +51,10 @@ exact URL in your OAuth client's origins/redirect URIs.
   drill-down; click a night for its hypnogram.
 - **Workouts:** activity list with duration/distance/calories/HR; detail
   page adds an HR curve, GPS route map, pace splits and elevation profile.
+- **Daily check-in** (`checkin.html`): tap in gym, sauna, red light,
+  supplements and energy from a phone. Works without a Google sign-in;
+  entries stay in that browser, or sync through the
+  site's own `/api` where the host has one. Try it with `checkin.html?demo=1`.
 - Every chart has a **Table** toggle and **CSV** export. **Export all** saves
   every trend as one CSV: a row per day, for all loaded days. Light/dark theme
   follows your system.
@@ -72,6 +76,7 @@ exact URL in your OAuth client's origins/redirect URIs.
 
 ```
 index.html     app shell: setup → sign-in → dashboard → detail pages
+checkin.html   daily check-in page (js/checkin/)
 styles.css     light/dark theme
 js/app/        OAuth PKCE flow, API client, caching, rendering
 js/charts/     hand-rolled SVG charts
