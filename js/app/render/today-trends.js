@@ -7,6 +7,7 @@ import { axisDates, seriesOnAxis } from '../series.js';
 import { makeCard, errCard, loadingCard } from './cards.js';
 import { renderTiles, sparkJobs } from './tiles.js';
 import { renderWorkouts } from './workouts.js';
+import { renderLabsSection } from './labs.js';
 import { goDetail, HRZONE_SERIES, HRZONE_CHART_SERIES } from './detail.js';
 
 const hrTitle = () => (state.data && state.data.custom
@@ -321,6 +322,7 @@ export function renderAll() {
   renderTiles();
   for (const job of sparkJobs.splice(0)) job();
   renderTodayCharts();
+  renderLabsSection();
   renderWorkouts();
   renderTrends();
   updateStatus();
