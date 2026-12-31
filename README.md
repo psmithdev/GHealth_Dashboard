@@ -72,8 +72,8 @@ exact URL in your OAuth client's origins/redirect URIs.
   (see `worker/`). Try it with `packet.html?demo=1`.
 - **Longevity scoreboard** (`scoreboard.html`): cardio fitness, blood pressure,
   ApoB, blood sugar, grip strength, body fat and sleep, each with a target from
-  published guidelines or norms, its trend and a next move. Needs the site's
-  `/api`. Try it with `scoreboard.html?demo=1`.
+  published guidelines or norms, its trend and a next move. DEXA body scans sit
+  below, compared with your scale. Needs the site's `/api`. Try it with `scoreboard.html?demo=1`.
 - Every chart has a **Table** toggle and **CSV** export. **Export all** saves
   every trend as one CSV: a row per day, for all loaded days. Light/dark theme
   follows your system.

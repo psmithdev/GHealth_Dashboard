@@ -36,6 +36,10 @@
 .sb-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
 /* opening one list of readings must not stretch its neighbours */
 .scoreboard .card-grid:has(details[open]) { align-items: start; }
+#sb-scans .table-scroll { max-height: none; }
+#sb-scans td:not(:first-child) { white-space: nowrap; }
+#btn-scan { margin-top: 12px; border: 1px solid var(--border); }
+.sb-fields label { display: flex; flex-direction: column; justify-content: space-between; }
 .sb-foot .ghost-btn { border: 1px solid var(--border); }
 .sb-card summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); padding: 6px 0; }
 .sb-card .data-table .link-btn { font-size: 12px; padding: 4px 0; }

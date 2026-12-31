@@ -36,6 +36,9 @@
     <div id="sb-cards" class="card-grid"></div>
     <h2 id="sb-missing-title" class="sb-group">Not measured yet</h2>
     <div id="sb-missing" class="card-grid"></div>
+    <h2 class="sb-group">Body scans</h2>
+    <div id="sb-scans" class="card-grid"></div>
+    <button id="btn-scan" type="button" class="ghost-btn">Add a DEXA scan</button>
     <p class="fineprint sb-notes">“Close” means within reach of the target: at least the average for your age for cardio fitness,
       the 40th percentile for grip, 120 to 129 for the top blood pressure number, 6½ hours for sleep, and within 10% for ApoB and body fat.
       Targets are for healthy adults. If your doctor gave you a different one, use theirs. This page isn’t a diagnosis.</p>
@@ -48,6 +51,19 @@
     <p id="reading-help"></p>
     <div id="reading-fields" class="sb-fields"></div>
     <p id="reading-error" class="sb-form-error" role="alert"></p>
+    <div class="sb-actions">
+      <button type="button" class="ghost-btn" data-close>Cancel</button>
+      <button type="submit" class="primary-btn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="scan-dialog" aria-labelledby="scan-title">
+  <form id="scan-form" novalidate>
+    <h2 id="scan-title">Add a DEXA scan</h2>
+    <p>Copy these from the “Total” row of the report. Leave blank what it doesn’t have.</p>
+    <div id="scan-fields" class="sb-fields"></div>
+    <p id="scan-error" class="sb-form-error" role="alert"></p>
     <div class="sb-actions">
       <button type="button" class="ghost-btn" data-close>Cancel</button>
       <button type="submit" class="primary-btn">Save</button>
