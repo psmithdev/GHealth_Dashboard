@@ -4,6 +4,7 @@ import { THEME_KEY } from '../app/constants.js';
 import { scoreboard, onTarget, doFirst, labReadings, checkReading, checkProfile, ageOf } from './model.js';
 import { SOURCES, EMERGENCY_URL } from './targets.js';
 import { nextMove, HOW_TO } from './advice.js';
+import { FIELDS, scans, scaleCompare, boneBand, checkScan } from './scan.js';
 import { trend } from './chart.js';
 import { siteStorage } from './storage.js';
 import { demoStorage } from './demo.js';
@@ -117,6 +118,50 @@ function card(i) {
       i.lab && h('a', { class: 'ghost-btn', href: `./${demo ? '?demo=1' : ''}#labs` }, 'Open labs')));
 }
 
+// ---------- body scans ----------
+const massUnit = () => (isUS() ? 'lb' : 'kg');
+const scanUnit = (f) => (f.mass ? massUnit() : f.unit);
+const scanValue = (f, v) => dec(f.dec)(f.mass && isUS() ? v / KG_PER_LB : v);
+const withUnit = (f, v) => `${scanValue(f, v)}${scanUnit(f) === '%' ? '%' : scanUnit(f) ? ` ${scanUnit(f)}` : ''}`;
+
+function scanChange(f, scan) {
+  const was = scan.before && scan.before.data[f.id];
+  if (was == null) return null;
+  const text = scanValue(f, Math.abs(scan.data[f.id] - was));
+  return Number(text.replace(/[^0-9]/g, '')) === 0 ? 'no change' : `${scan.data[f.id] > was ? '↑' : '↓'} ${text}`;
+}
+
+function scanNotes(scan) {
+  const d = scan.data, near = scaleCompare(scan, data.metrics), one = dec(1);
+  const notes = [];
+  if (d.fat_pct_age_pctile != null) notes.push(`Body fat was at percentile ${d.fat_pct_age_pctile} for your age: about ${d.fat_pct_age_pctile} in 100 people in the report’s comparison group have less.`);
+  if (d.t_score != null) notes.push(`Bone density was ${boneBand(d.t_score)}. A T-score of −1 or above counts as normal.`);
+  if (near) {
+    notes.push(Math.abs(near.diff) < 0.05 ? `Your scale agreed: it averaged ${one(near.value)}% within two weeks of the scan.`
+      : `Your scale averaged ${one(near.value)}% within two weeks of the scan, so it reads about ${one(Math.abs(near.diff))} points ${near.diff > 0 ? 'lower' : 'higher'}.`);
+  } else notes.push('There’s no scale reading within two weeks of the scan to compare it with.');
+  return notes;
+}
+
+function scanCard(scan) {
+  const d = scan.data, rows = FIELDS.filter((f) => d[f.id] != null), changed = rows.some((f) => scanChange(f, scan));
+  const mass = FIELDS.find((f) => f.mass);
+  return h('article', { class: 'card sb-card' },
+    h('div', { class: 'card-head' }, h('h2', { class: 'card-title' }, `DEXA scan, ${day(scan.date)}`), d.device && h('span', { class: 'section-sub' }, d.device)),
+    h('div', { class: 'table-scroll' }, h('table', { class: 'data-table' },
+      h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Measure'), h('th', { scope: 'col' }, 'Result'), changed && h('th', { scope: 'col' }, `Since ${day(scan.before.date)}`))),
+      h('tbody', null, ...rows.map((f) => h('tr', null, h('td', null, f.name), h('td', null, withUnit(f, d[f.id])), changed && h('td', null, scanChange(f, scan) || '—')))))),
+    ...scanNotes(scan).map((t) => h('p', { class: 'sb-sub' }, t)),
+    d.regions && d.regions.length > 0 && h('details', null, h('summary', null, 'By body part'), h('div', { class: 'table-scroll' }, h('table', { class: 'data-table' },
+      h('thead', null, h('tr', null, ...['Part', 'Body fat', `Fat (${massUnit()})`, `Lean (${massUnit()})`].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', null, ...d.regions.map((r) => h('tr', null, h('td', null, r.name), h('td', null, `${dec(1)(r.fat_pct)}%`), h('td', null, scanValue(mass, r.fat_kg)), h('td', null, scanValue(mass, r.lean_kg)))))))),
+    h('div', { class: 'sb-foot' }, button('link-btn', 'Delete', () => removeScan(scan))));
+}
+
+function drawScans() {
+  $('#sb-scans').replaceChildren(...scans(data.typed, isoDate(new Date())).reverse().map(scanCard));
+}
+
 function drawCharts() {
   for (const i of items) {
     const box = $(`#m-${i.id} .sb-chart`);
@@ -144,6 +189,7 @@ function draw() {
   $('#sb-cards').replaceChildren(...items.filter(has).map(card));
   $('#sb-missing').replaceChildren(...items.filter((i) => !has(i)).map(card));
   $('#sb-missing-title').classList.toggle('hidden', items.every(has));
+  drawScans();
   drawCharts();
 }
 
@@ -205,6 +251,33 @@ async function removeReading(i, r) {
   try { await storage.deleteReading(r.id); } catch (e) { error(e.message); return; }
   refresh();
 }
+
+async function removeScan(scan) {
+  if (!confirm(`Delete the scan from ${day(scan.date)}?`)) return;
+  try { await storage.deleteReading(scan.id); } catch (e) { error(e.message); return; }
+  refresh();
+}
+
+let scanInputs = {};
+$('#btn-scan').addEventListener('click', () => {
+  scanInputs = { date: h('input', { type: 'date', max: isoDate(new Date()) }) };
+  for (const f of FIELDS) scanInputs[f.id] = h('input', { type: 'number', step: 'any', inputmode: f.id === 't_score' ? 'text' : 'decimal' });
+  $('#scan-fields').replaceChildren(h('label', null, 'Date of the scan', scanInputs.date),
+    ...FIELDS.map((f) => h('label', null, scanUnit(f) ? `${f.name} (${scanUnit(f)})` : f.name, scanInputs[f.id])));
+  $('#scan-error').textContent = '';
+  $('#scan-dialog').showModal();
+});
+onSubmit($('#scan-form'), '#scan-error', async () => {
+  const scan = { type: 'dexa', date: scanInputs.date.value };
+  for (const f of FIELDS) {
+    const v = typedNumber(scanInputs[f.id]);
+    if (!Number.isNaN(v)) scan[f.id] = f.mass && isUS() ? v * KG_PER_LB : v;
+  }
+  const problem = checkScan(scan, isoDate(new Date()));
+  if (problem) return problem;
+  await storage.addReading(scan);
+  return '';
+});
 
 $('#btn-profile').addEventListener('click', () => {
   const p = data.profile || {};

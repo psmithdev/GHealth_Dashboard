@@ -1,5 +1,5 @@
 // Reads what the scoreboard needs from the site's own /api, and saves what is
-// typed in: readings as records of kind `measurement`, and the birth year and
+// typed in: readings and DEXA scans as records of kind `measurement`, and the birth year and
 // sex that some targets depend on as the setting `scoreboard`.
 import { isoDate, addDays, parseIso } from '../app/util.js';
 import { call } from '../app/private-api.js';

@@ -19,6 +19,12 @@ export function demoStorage() {
       }
       typed ||= [[96, 133, 84], [61, 131, 83], [33, 128, 79], [12, 126, 78], [5, 125, 77], [2, 127, 79]].map(([n, value, value2]) => ({ type: 'bp', n, value, value2 }))
         .map(({ n, ...data }) => ({ id: `demo-${seq++}`, date: ago(n), updatedAt: 0, data }));
+      if (!typed.some((r) => r.data.type === 'dexa')) {
+        const scan = (n, d) => ({ id: `demo-${seq++}`, date: ago(n), updatedAt: 0, data: { type: 'dexa', device: 'Sample scanner', ...d } });
+        typed.push(scan(320, { fat_pct: 25.4, fat_kg: 20.6, lean_kg: 57.6, vat_g: 610, bmd: 1.201, t_score: 0.1 }),
+          scan(130, { fat_pct: 23.6, fat_kg: 18.9, lean_kg: 58.3, vat_g: 520, bmd: 1.204, t_score: 0.1, fat_pct_age_pctile: 35,
+            regions: [['Left arm', 1.2, 3.8, 23.1], ['Right arm', 1.2, 4.0, 22.2], ['Trunk', 8.6, 28.9, 22.4], ['Left leg', 3.3, 9.0, 25.9], ['Right leg', 3.3, 9.2, 25.4]].map(([name, fat_kg, lean_kg, fat_pct]) => ({ name, fat_kg, lean_kg, fat_pct })) }));
+      }
       return { labs, metrics, typed: [...typed], profile, sync: 'ok' };
     },
     async addReading({ date, ...data }) { typed.push({ id: `demo-${seq++}`, date, updatedAt: Date.now(), data }); },
